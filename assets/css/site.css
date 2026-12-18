@@ -1,0 +1,172 @@
+/* Brian and Bob Ltd: one stylesheet for the whole site.
+   Studio pages: body.studio (light, the logo's colours).
+   USLM pages: body.uslm (the game's colours). */
+
+@font-face {
+	font-family: "Barlow";
+	src: url("/assets/fonts/Barlow-Regular.ttf") format("truetype");
+	font-weight: 400;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Barlow";
+	src: url("/assets/fonts/Barlow-SemiBold.ttf") format("truetype");
+	font-weight: 600 700;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Oswald";
+	src: url("/assets/fonts/Oswald-Variable.ttf") format("truetype");
+	font-weight: 200 700;
+	font-display: swap;
+}
+
+:root {
+	--max: 46rem;
+	--radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+	margin: 0;
+	font-family: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+	font-size: 1.25rem;          /* 20px: big enough for tired eyes on a phone */
+	line-height: 1.6;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--link); text-underline-offset: 0.18em; }
+a:hover, a:focus { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
+
+h1, h2, h3 { line-height: 1.2; margin: 1.6em 0 0.5em; }
+h1 { font-size: 2.2rem; margin-top: 0.6em; }
+h2 { font-size: 1.7rem; }
+h3 { font-size: 1.4rem; }
+p, ul { margin: 0 0 1em; }
+li { margin-bottom: 0.4em; }
+
+.skip {
+	position: absolute; left: -999px; top: 0;
+	background: #000; color: #fff; padding: 0.6rem 1rem; z-index: 10;
+}
+.skip:focus { left: 0; }
+
+/* Header */
+.site-head { padding: 0.8rem 0; }
+.site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; font-weight: 600; color: inherit; }
+.brand img { width: 64px; }
+.site-nav { display: flex; gap: 0.4rem 1.2rem; flex-wrap: wrap; }
+.site-nav a { padding: 0.5rem 0; min-height: 44px; display: inline-flex; align-items: center; }
+
+/* Footer: the UK company disclosure, on every page */
+.site-foot { margin-top: 3rem; padding: 1.6rem 0 2.4rem; font-size: 1.1rem; }
+.site-foot p { margin: 0 0 0.5em; }
+.site-foot nav { display: flex; gap: 0.4rem 1.4rem; flex-wrap: wrap; margin-top: 0.8rem; }
+.site-foot nav a { min-height: 44px; display: inline-flex; align-items: center; }
+
+/* Marked gaps Jon must fill before going live */
+.placeholder {
+	background: #FFE066; color: #000; padding: 0 0.3em; border: 2px dashed #B00020;
+	font-weight: 600;
+}
+
+/* Buttons */
+.button {
+	display: inline-flex; align-items: center; justify-content: center;
+	min-height: 56px; padding: 0.6rem 1.4rem; border-radius: 10px;
+	font-weight: 600; text-decoration: none; font-size: 1.25rem;
+}
+
+/* ---------- Studio (light) ---------- */
+body.studio {
+	--link: #9A4410;
+	--focus: #C4601C;
+	background: #FBF6EC;
+	color: #2B1D14;
+}
+body.studio .site-head { border-bottom: 3px solid #E9D9BF; }
+body.studio .site-foot { background: #F1E6D2; border-top: 3px solid #E9D9BF; }
+.hero-studio { text-align: center; padding: 2rem 0 1rem; }
+.hero-studio img { margin: 0 auto 1rem; width: min(100%, 420px); }
+.hero-studio img.logo-original { width: min(100%, 340px); border-radius: 12px; }
+.hero-studio .tagline { font-size: 1.5rem; font-weight: 600; }
+.game-card {
+	display: grid; gap: 1rem; align-items: center;
+	background: #1B3510; color: #F3EDD8; border-radius: var(--radius);
+	padding: 1.2rem; border: 4px solid #D9A441; margin: 1.5rem 0;
+}
+.game-card img { width: 140px; margin: 0 auto; }
+.game-card h2 { margin: 0 0 0.3em; color: #E8B930; font-family: "Oswald", "Barlow", sans-serif; }
+.game-card p { margin: 0 0 0.8em; }
+.game-card .button { background: #E8B930; color: #14160F; }
+@media (min-width: 640px) {
+	.game-card { grid-template-columns: 160px 1fr; }
+}
+.more { font-style: italic; }
+.contact-box { background: #FFFFFF; border: 2px solid #E9D9BF; border-radius: var(--radius); padding: 1rem 1.2rem; }
+
+/* ---------- USLM (the game's colours) ---------- */
+body.uslm {
+	--link: #F6D870;
+	--focus: #E8B930;
+	background: #1E211D;
+	color: #F3EDD8;
+}
+body.uslm h1, body.uslm h2, body.uslm h3 { font-family: "Oswald", "Barlow", sans-serif; font-weight: 600; letter-spacing: 0.01em; }
+body.uslm h2, body.uslm h3 { color: #E8B930; }
+body.uslm .site-head { background: #8E1B22; border-bottom: 4px solid #D9A441; }
+body.uslm .site-head a { color: #F3EDD8; }
+body.uslm .site-foot { background: #0B0D0A; border-top: 4px solid #D9A441; }
+body.uslm .site-foot a { color: #F6D870; }
+
+.hero-uslm { text-align: center; padding: 1.5rem 0 0.5rem; }
+.hero-uslm img { width: min(70%, 300px); margin: 0 auto; }
+.hero-uslm h1 { color: #F3EDD8; }
+.pitch { font-size: 1.4rem; }
+
+.play-badge {
+	background: #3A731F; color: #F3EDD8; border: 3px solid #5DA83A;
+	box-shadow: 0 4px 0 #1F4410; margin: 0.5rem 0 1rem;
+}
+.play-badge[aria-disabled="true"] { cursor: default; }
+.button.gold { background: #E8B930; color: #14160F; box-shadow: 0 4px 0 #8A6A12; }
+
+.features { display: grid; gap: 1rem; margin: 1.5rem 0; padding: 0; list-style: none; }
+.features li {
+	background: #123408; border: 3px solid #D9A441; border-radius: var(--radius);
+	padding: 1rem 1.2rem; margin: 0;
+}
+.features h3 { margin: 0 0 0.3em; }
+.features p { margin: 0; }
+@media (min-width: 720px) { .features { grid-template-columns: 1fr 1fr; } }
+
+.shots {
+	display: grid; grid-auto-flow: column; grid-auto-columns: 78%;
+	gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory;
+	padding: 0.5rem 0 1rem; margin: 0; list-style: none;
+}
+.shots li { scroll-snap-align: start; margin: 0; }
+.shots figure { margin: 0; }
+.shots img { border: 3px solid #D9A441; border-radius: 14px; width: 100%; aspect-ratio: 9 / 20; object-fit: cover; }
+.shots figcaption { font-size: 1.1rem; margin-top: 0.4rem; }
+@media (min-width: 720px) { .shots { grid-auto-columns: 31%; } }
+
+/* Long-form text pages (privacy, news posts) */
+.prose { padding-bottom: 1rem; }
+.prose .meta { opacity: 0.85; }
+body.uslm .prose { color: #F3EDD8; }
+
+.prose figure { margin: 1.5rem 0; }
+.post-shot { max-width: 280px; margin: 0 auto; border: 3px solid #D9A441; border-radius: 14px; }
+
+.post-list { list-style: none; padding: 0; }
+.post-list li { padding: 1rem 0; border-bottom: 2px solid rgba(217, 164, 65, 0.4); }
+.post-list a { font-size: 1.4rem; font-weight: 600; }

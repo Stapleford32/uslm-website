@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /news/_template/
+
+Sitemap: https://brianandbob.com/sitemap.xml

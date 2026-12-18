@@ -1,36 +1,72 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ultimate Sunday League Manager</title>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #1F3A5F;
-      color: #F7F2E7;
-      text-align: center;
-      padding: 2rem;
-    }
-    .card {
-      max-width: 480px;
-      border: 3px solid #D4A017;
-      background: #6B1F2B;
-      padding: 2rem;
-      border-radius: 10px;
-    }
-    h1 { margin-top: 0; }
-    p { line-height: 1.5; }
-  </style>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Brian and Bob Ltd: a tiny UK games studio</title>
+	<meta name="description" content="Brian and Bob Ltd is a tiny UK games studio. We make the games we wanted to play, starting with Ultimate Sunday League Manager.">
+	<meta name="theme-color" content="#FBF6EC">
+	<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+	<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+	<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+	<link rel="stylesheet" href="/assets/css/site.css">
 </head>
-<body>
-  <div class="card">
-    <h1>Ultimate Sunday League Manager</h1>
-    <p>Site pipeline is live. Proper launch page and privacy policy coming soon.</p>
-  </div>
+<body class="studio">
+	<a class="skip" href="#main">Skip to the content</a>
+
+	<header class="site-head">
+		<div class="wrap">
+			<a class="brand" href="/"><img src="/assets/img/favicon.svg" alt="" width="64" height="31">Brian and Bob</a>
+			<nav class="site-nav" aria-label="Main">
+				<a href="/uslm/">Our game</a>
+				<a href="/news/">News</a>
+			</nav>
+		</div>
+	</header>
+
+	<main id="main" class="wrap">
+		<section class="hero-studio">
+			<!-- Jon's original logo (199 x 112). A hand-drawn SVG version is at /assets/img/brianandbob_logo.svg. -->
+			<img class="logo-original" src="/assets/img/brianandbob_logo.png" alt="Brian and Bob: two guinea pigs, ginger-and-white Brian and black-and-white Bob" width="199" height="112">
+			<h1>Brian and Bob Ltd</h1>
+			<p class="tagline">A tiny UK games studio. We make the games we wanted to play.</p>
+		</section>
+
+		<section aria-labelledby="games">
+			<h2 id="games">Our games</h2>
+			<article class="game-card">
+				<img src="/assets/img/uslm/uslm_logo_full.svg" alt="The Ultimate Sunday League Manager badge" width="140" height="140">
+				<div>
+					<h2>Ultimate Sunday League Manager</h2>
+					<p>Run a pub team in a local Sunday league. Hungover strikers, pub signings and a village paper after every match. For Android phones.</p>
+					<a class="button" href="/uslm/">See the game</a>
+				</div>
+			</article>
+			<p class="more">More games coming.</p>
+		</section>
+
+		<section aria-labelledby="contact">
+			<h2 id="contact">Get in touch</h2>
+			<div class="contact-box">
+				<p>Questions, bug reports or just a hello:</p>
+				<p><a href="mailto:hello@brianandbob.com">hello@brianandbob.com</a></p>
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-foot">
+		<div class="wrap">
+			<p><strong>Brian and Bob Ltd</strong></p>
+			<p>Company number: <span class="placeholder">[company number to add]</span></p>
+			<p>Registered office: <span class="placeholder">[registered office address to add]</span></p>
+			<p>Email: <a href="mailto:hello@brianandbob.com">hello@brianandbob.com</a></p>
+			<nav aria-label="Footer">
+				<a href="/uslm/">Ultimate Sunday League Manager</a>
+				<a href="/news/">News</a>
+				<a href="/privacy/">Privacy</a>
+				<a href="/uslm/privacy/">USLM privacy policy</a>
+			</nav>
+		</div>
+	</footer>
 </body>
 </html>

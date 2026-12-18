@@ -1,0 +1,12 @@
+// Cloudflare Workers static assets: the whole site is plain files, no Worker code.
+// html_handling: /uslm and /uslm/ both work (redirected to the slash form).
+// not_found_handling: any wrong path gets /404.html with a 404 status.
+{
+	"name": "uslm-website",
+	"compatibility_date": "2025-09-01",
+	"assets": {
+		"directory": ".",
+		"html_handling": "auto-trailing-slash",
+		"not_found_handling": "404-page"
+	}
+}

@@ -22,7 +22,8 @@
 }
 
 :root {
-	--max: 46rem;
+	--max: 68rem;                /* 1088px: the page width on a laptop or a wide monitor */
+	--text: 46rem;               /* long reading text stays a comfortable line length */
 	--radius: 12px;
 }
 
@@ -44,6 +45,8 @@ a:hover, a:focus { text-decoration-thickness: 3px; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
+/* Text pages (privacy, news): the column of text is centred in the page width. */
+main.prose { max-width: calc(var(--text) + 2.5rem); }
 
 h1, h2, h3 { line-height: 1.2; margin: 1.6em 0 0.5em; }
 h1 { font-size: 2.2rem; margin-top: 0.6em; }
@@ -71,6 +74,12 @@ li { margin-bottom: 0.4em; }
 .site-foot p { margin: 0 0 0.5em; }
 .site-foot nav { display: flex; gap: 0.4rem 1.4rem; flex-wrap: wrap; margin-top: 0.8rem; }
 .site-foot nav a { min-height: 44px; display: inline-flex; align-items: center; }
+@media (min-width: 900px) {
+	/* Wide screens: the company details on the left, the links on the right. */
+	.site-foot .wrap { display: grid; grid-template-columns: 1fr auto; gap: 1rem 3rem; align-items: start; }
+	.site-foot nav { flex-direction: column; gap: 0; margin-top: 0; }
+	.site-foot nav a { min-height: 40px; }
+}
 
 /* Marked gaps Jon must fill before going live */
 .placeholder {
@@ -96,7 +105,7 @@ body.studio .site-head { border-bottom: 3px solid #E9D9BF; }
 body.studio .site-foot { background: #F1E6D2; border-top: 3px solid #E9D9BF; }
 .hero-studio { text-align: center; padding: 2rem 0 1rem; }
 .hero-studio img { margin: 0 auto 1rem; width: min(100%, 420px); }
-.hero-studio img.logo-original { width: min(100%, 340px); border-radius: 12px; }
+.hero-studio img.logo-original { width: 199px; border-radius: 12px; }   /* its real size: never blown up */
 .hero-studio .tagline { font-size: 1.5rem; font-weight: 600; }
 .game-card {
 	display: grid; gap: 1rem; align-items: center;
@@ -109,6 +118,10 @@ body.studio .site-foot { background: #F1E6D2; border-top: 3px solid #E9D9BF; }
 .game-card .button { background: #E8B930; color: #14160F; }
 @media (min-width: 640px) {
 	.game-card { grid-template-columns: 160px 1fr; }
+}
+@media (min-width: 900px) {
+	.game-card { grid-template-columns: 200px 1fr; padding: 1.6rem 2rem; gap: 2rem; }
+	.game-card img { width: 180px; }
 }
 .more { font-style: italic; }
 .contact-box { background: #FFFFFF; border: 2px solid #E9D9BF; border-radius: var(--radius); padding: 1rem 1.2rem; }
@@ -129,6 +142,7 @@ body.uslm .site-foot a { color: #F6D870; }
 
 .hero-uslm { text-align: center; padding: 1.5rem 0 0.5rem; }
 .hero-uslm img { width: min(70%, 300px); margin: 0 auto; }
+.hero-uslm .pitch { max-width: var(--text); margin-left: auto; margin-right: auto; }
 .hero-uslm h1 { color: #F3EDD8; }
 .pitch { font-size: 1.4rem; }
 
@@ -158,6 +172,13 @@ body.uslm .site-foot a { color: #F6D870; }
 .shots img { border: 3px solid #D9A441; border-radius: 14px; width: 100%; aspect-ratio: 9 / 20; object-fit: cover; }
 .shots figcaption { font-size: 1.1rem; margin-top: 0.4rem; }
 @media (min-width: 720px) { .shots { grid-auto-columns: 31%; } }
+@media (min-width: 1000px) {
+	/* Wide screens: all six in one row, no sideways scrolling. */
+	.shots { grid-auto-flow: row; grid-template-columns: repeat(6, 1fr); overflow: visible; scroll-snap-type: none; }
+	.shots figcaption { font-size: 1rem; line-height: 1.35; }
+}
+.shots-hint-wide { display: none; }
+@media (min-width: 1000px) { .shots-hint { display: none; } .shots-hint-wide { display: block; } }
 
 /* Long-form text pages (privacy, news posts) */
 .prose { padding-bottom: 1rem; }

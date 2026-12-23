@@ -2,7 +2,7 @@
 
 The website of Brian and Bob Ltd and its game, Ultimate Sunday League Manager (USLM).
 
-Plain static HTML and one CSS file: no framework, no build step, no cookies, no trackers, no scripts.
+Plain static HTML and one CSS file: no framework, no build step, no cookies, no trackers. One small script of our own, `assets/js/shots.js`, opens the game screens large on `/uslm/` (without it, each picture is a plain link to its big version); the Content-Security-Policy allows scripts from the site itself only.
 
 ## Pages
 
@@ -16,7 +16,7 @@ Plain static HTML and one CSS file: no framework, no build step, no cookies, no 
 | `/news/YYYY-MM-DD-slug/` | `news/<folder>/index.html` | One post per folder |
 | any wrong path | `404.html` | Not found |
 
-Styles: `assets/css/site.css`. Pictures: `assets/img/`. Fonts: `assets/fonts/` (Barlow and Oswald, SIL Open Font License, licence files beside them).
+Styles: `assets/css/site.css`. Pictures: `assets/img/`: Jon's logo as web-sized 2x copies (`brianandbob_head_light.webp` and `brianandbob_head_dark.webp` for the header, `brianandbob_logo.webp` for the studio home) and the tab and phone icons, all from `C:/Dev/uslm-art/branding/website/` (never redrawn); the game screens in `assets/img/uslm/` (450 x 1000) with their large versions in `assets/img/uslm/large/` (720 x 1600, the original captures, loaded only when opened). Fonts: `assets/fonts/` (Barlow and Oswald, SIL Open Font License, licence files beside them).
 
 ## Adding a news post
 
